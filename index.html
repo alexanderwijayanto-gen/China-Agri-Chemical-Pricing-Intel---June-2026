@@ -12,16 +12,16 @@
         }
 
         :root {
-            /* Professional Agri Green Palette (from user reference) */
-            --primary-color: #1a4731;     /* Darkest green */
-            --secondary-color: #2a734f;   /* Mid green */
-            --accent-color: #38bdf8;      /* Sky blue for contrast/links */
-            --danger-color: #ef4444;      
-            --warning-color: #eab308;
+            /* Professional Agri Green Palette */
+            --primary-color: #114232;
+            --secondary-color: #2e7d5a;
+            --accent-color: #00ff7f;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
             --success-color: #10b981;
-            --light-bg: #f0fdf4;          /* Very soft green background */
+            --light-bg: #f2f7f4;
             --card-bg: #ffffff;
-            --border-color: #bbf7d0;      /* Light green border */
+            --border-color: #cde0d5;
             --text-primary: #1f2937;
             --text-secondary: #4b5563;
             --text-light: #9ca3af;
@@ -29,11 +29,12 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            background: linear-gradient(135deg, #f2f7f4 0%, #e2eee8 100%);
             color: var(--text-primary);
             min-height: 100vh;
         }
 
+        /* ==================== HEADER ==================== */
         .header {
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: white;
@@ -56,31 +57,59 @@
             margin-bottom: 0.5rem;
         }
 
-        .header-icon { font-size: 2rem; }
-        h1 { font-size: 1.875rem; font-weight: 700; letter-spacing: -0.5px; }
-        .header-subtitle { font-size: 0.95rem; opacity: 0.9; margin-top: 0.5rem; }
-        .header-meta { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.85; }
-        .header-meta-item { display: flex; align-items: center; gap: 0.5rem; }
+        .header-icon {
+            font-size: 2rem;
+        }
 
+        h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-subtitle {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .header-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        .header-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* ==================== CONTAINER & LAYOUT ==================== */
         .container {
             max-width: 1400px;
             margin: 0 auto;
             padding: 2rem 1.5rem;
         }
 
+        /* ==================== NAVIGATION TABS ==================== */
         .nav-tabs {
             display: flex;
             gap: 0.5rem;
             margin-bottom: 2rem;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
             padding: 1rem;
             border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(26, 71, 49, 0.08);
+            box-shadow: 0 2px 10px rgba(17, 66, 50, 0.08);
             overflow-x: auto;
             position: sticky;
             top: calc(var(--header-height, 130px) + 1rem);
             z-index: 90;
+            transition: top 0.3s ease;
         }
 
         .nav-tab {
@@ -96,44 +125,85 @@
             font-size: 0.95rem;
         }
 
-        .nav-tab:hover { background: var(--light-bg); color: var(--primary-color); }
-        .nav-tab.active { background: var(--primary-color); color: white; border-color: var(--primary-color); }
+        .nav-tab:hover {
+            background: var(--light-bg);
+            color: var(--primary-color);
+        }
 
-        .section { display: none; animation: fadeIn 0.3s ease-in; }
-        .section.active { display: block; }
+        .nav-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* ==================== SECTION TOGGLE ==================== */
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* ==================== CARDS ==================== */
         .card {
             background: white;
             border-radius: 12px;
             padding: 1.5rem;
-            box-shadow: 0 2px 8px rgba(26, 71, 49, 0.05);
+            box-shadow: 0 2px 8px rgba(17, 66, 50, 0.05);
             border: 1px solid var(--border-color);
             transition: all 0.3s ease;
             margin-bottom: 1.5rem;
         }
 
         .card:hover {
-            box-shadow: 0 10px 25px rgba(26, 71, 49, 0.15);
+            box-shadow: 0 10px 25px rgba(17, 66, 50, 0.1);
             border-color: var(--secondary-color);
         }
 
         .card-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
         }
 
-        .card-title { font-size: 1.25rem; font-weight: 700; color: var(--primary-color); display: flex; align-items: center; gap: 0.5rem; }
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
         .card-icon { font-size: 1.5rem; }
 
+        /* ==================== TABLES ==================== */
         .table-responsive { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-        thead { background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); color: white; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+        }
+
         th { padding: 1rem; text-align: left; font-weight: 600; letter-spacing: 0.3px; }
         td { padding: 0.875rem 1rem; border-bottom: 1px solid var(--border-color); }
+        
         tbody tr { transition: background-color 0.2s ease; }
         tbody tr:hover { background-color: var(--light-bg); }
         tbody tr:last-child td { border-bottom: none; }
@@ -142,177 +212,302 @@
         .trend-down { color: var(--danger-color); font-weight: 600; }
         .trend-neutral { color: var(--text-secondary); font-weight: 600; }
 
-        .badge { display: inline-block; padding: 0.35rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+        /* ==================== BADGES & CHIPS ==================== */
+        .badge {
+            display: inline-block; padding: 0.35rem 0.75rem; border-radius: 20px;
+            font-size: 0.8rem; font-weight: 600; white-space: nowrap;
+        }
         .badge-success { background: rgba(16, 185, 129, 0.1); color: var(--success-color); }
         .badge-danger { background: rgba(239, 68, 68, 0.1); color: var(--danger-color); }
-        .badge-warning { background: rgba(234, 179, 8, 0.1); color: #a16207; }
-        .badge-info { background: rgba(56, 189, 248, 0.1); color: #0284c7; }
-        .badge-dark { background: rgba(31, 41, 55, 0.1); color: var(--text-primary); }
+        .badge-warning { background: rgba(245, 158, 11, 0.1); color: #b45309; }
+        .badge-info { background: rgba(46, 125, 90, 0.1); color: var(--secondary-color); }
 
-        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
-        .kpi-card { background: linear-gradient(135deg, #ffffff 0%, var(--light-bg) 100%); border: 2px solid var(--border-color); border-radius: 12px; padding: 1.5rem; text-align: center; transition: all 0.3s ease; }
-        .kpi-card:hover { border-color: var(--secondary-color); box-shadow: 0 10px 25px rgba(26, 71, 49, 0.08); }
+        /* ==================== TOOLTIP ==================== */
+        .tooltip-container {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            border-bottom: 1px dotted var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .tooltip-container .tooltip-text {
+            visibility: hidden;
+            width: 280px;
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 0.75rem;
+            position: absolute;
+            z-index: 10;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.8rem;
+            font-weight: normal;
+            line-height: 1.4;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            pointer-events: none;
+        }
+
+        .tooltip-container .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: var(--primary-color) transparent transparent transparent;
+        }
+
+        .tooltip-container:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* ==================== KPI CARDS & BLOCKS ==================== */
+        .kpi-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem; margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, #ffffff 0%, var(--light-bg) 100%);
+            border: 2px solid var(--border-color); border-radius: 12px;
+            padding: 1.5rem; text-align: center; transition: all 0.3s ease;
+        }
+
+        .kpi-card:hover { border-color: var(--primary-color); box-shadow: 0 10px 25px rgba(17, 66, 50, 0.08); }
         .kpi-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
         .kpi-value { font-size: 1.75rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.25rem; }
         .kpi-label { font-size: 0.9rem; color: var(--text-secondary); font-weight: 600; }
         .kpi-change { font-size: 0.85rem; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--border-color); }
 
-        .tooltip-container { position: relative; display: inline-block; cursor: help; border-bottom: 1px dotted var(--text-secondary); font-weight: 600; }
-        .tooltip-container .tooltip-text { visibility: hidden; width: 250px; background-color: var(--primary-color); color: #fff; text-align: center; border-radius: 6px; padding: 0.75rem; position: absolute; z-index: 10; bottom: 125%; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 0.3s; font-size: 0.8rem; font-weight: normal; line-height: 1.4; box-shadow: 0 4px 6px rgba(0,0,0,0.2); pointer-events: none; }
-        .tooltip-container .tooltip-text::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border-width: 5px; border-style: solid; border-color: var(--primary-color) transparent transparent transparent; }
-        .tooltip-container:hover .tooltip-text { visibility: visible; opacity: 1; }
-
-        .stat-block { background: linear-gradient(135deg, rgba(26, 71, 49, 0.05) 0%, rgba(42, 115, 79, 0.05) 100%); border-left: 4px solid var(--secondary-color); padding: 1rem 1.5rem; border-radius: 8px; margin-bottom: 1rem; }
+        .stat-block {
+            background: linear-gradient(135deg, rgba(17, 66, 50, 0.05) 0%, rgba(46, 125, 90, 0.05) 100%);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem 1.5rem; border-radius: 8px; margin-bottom: 1rem;
+        }
         .stat-block strong { color: var(--primary-color); }
 
-        .search-box { display: flex; gap: 1rem; margin-bottom: 1.5rem; background: white; padding: 1rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(26, 71, 49, 0.05); }
-        .search-input { flex: 1; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.95rem; transition: all 0.3s ease; }
-        .search-input:focus { outline: none; border-color: var(--secondary-color); box-shadow: 0 0 0 3px rgba(42, 115, 79, 0.1); }
-        .filter-select { padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: 8px; background: white; font-size: 0.95rem; cursor: pointer; }
+        /* ==================== SEARCH & FILTERS ==================== */
+        .search-box {
+            display: flex; gap: 1rem; margin-bottom: 1.5rem; background: white;
+            padding: 1rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(17, 66, 50, 0.05);
+        }
+        .search-input {
+            flex: 1; padding: 0.75rem 1rem; border: 1px solid var(--border-color);
+            border-radius: 8px; font-size: 0.95rem; transition: all 0.3s ease;
+        }
+        .search-input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(17, 66, 50, 0.1); }
+        .filter-select {
+            padding: 0.75rem 1rem; border: 1px solid var(--border-color);
+            border-radius: 8px; background: white; font-size: 0.95rem; cursor: pointer;
+        }
 
+        /* ==================== ALERTS & RISKS ==================== */
         .alert { padding: 1rem 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; border-left: 4px solid; }
         .alert-success { background: rgba(16, 185, 129, 0.1); border-color: var(--success-color); color: #065f46; }
         .alert-danger { background: rgba(239, 68, 68, 0.1); border-color: var(--danger-color); color: #7f1d1d; }
-        .alert-warning { background: rgba(234, 179, 8, 0.15); border-color: var(--warning-color); color: #854d0e; }
-        .alert-info { background: rgba(56, 189, 248, 0.1); border-color: var(--accent-color); color: #0369a1; }
+        .alert-warning { background: rgba(245, 158, 11, 0.1); border-color: var(--warning-color); color: #78350f; }
+        .alert-info { background: rgba(46, 125, 90, 0.1); border-color: var(--secondary-color); color: #0a3323; }
         .alert strong { display: block; margin-bottom: 0.25rem; }
 
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
 
-        .risk-item { background: white; border: 1px solid var(--border-color); border-left: 4px solid; padding: 1.25rem; border-radius: 8px; margin-bottom: 1rem; transition: all 0.3s ease; }
-        .risk-item:hover { box-shadow: 0 5px 15px rgba(26, 71, 49, 0.08); }
+        .risk-item {
+            background: white; border: 1px solid var(--border-color); border-left: 4px solid;
+            padding: 1.25rem; border-radius: 8px; margin-bottom: 1rem; transition: all 0.3s ease;
+        }
+        .risk-item:hover { box-shadow: 0 5px 15px rgba(17, 66, 50, 0.08); }
         .risk-critical { border-left-color: var(--danger-color); background: rgba(239, 68, 68, 0.02); }
-        .risk-high { border-left-color: var(--warning-color); background: rgba(234, 179, 8, 0.02); }
-        .risk-medium { border-left-color: var(--accent-color); background: rgba(56, 189, 248, 0.02); }
+        .risk-high { border-left-color: var(--warning-color); background: rgba(245, 158, 11, 0.02); }
+        .risk-medium { border-left-color: var(--secondary-color); background: rgba(46, 125, 90, 0.02); }
+
         .risk-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
         .risk-title { font-weight: 700; color: var(--primary-color); font-size: 1rem; }
         .risk-severity { font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.75rem; border-radius: 20px; }
         .risk-critical .risk-severity { background: rgba(239, 68, 68, 0.15); color: var(--danger-color); }
-        .risk-high .risk-severity { background: rgba(234, 179, 8, 0.15); color: #a16207; }
+        .risk-high .risk-severity { background: rgba(245, 158, 11, 0.15); color: #b45309; }
+        .risk-medium .risk-severity { background: rgba(46, 125, 90, 0.15); color: var(--secondary-color); }
 
+        /* ==================== FOOTER ==================== */
         .footer { background: var(--primary-color); color: white; padding: 2rem; margin-top: 3rem; text-align: center; font-size: 0.9rem; }
         .footer-text { opacity: 0.9; margin-bottom: 0.5rem; }
 
         @media (max-width: 768px) {
-            .header { padding: 1.5rem 1rem; } h1 { font-size: 1.5rem; } .container { padding: 1rem; }
-            .grid-2, .grid-3 { grid-template-columns: 1fr; } .search-box { flex-direction: column; }
+            .header { padding: 1.5rem 1rem; }
+            h1 { font-size: 1.5rem; }
+            .container { padding: 1rem; }
+            .search-box { flex-direction: column; }
             .nav-tabs { top: calc(var(--header-height, 150px) + 0.5rem); }
         }
     </style>
 </head>
 <body>
+    <!-- HEADER -->
     <div class="header">
         <div class="header-content">
             <div class="header-title">
                 <span class="header-icon">📊</span>
                 <div>
                     <h1>China Agricultural Chemical Pricing Intelligence</h1>
-                    <div class="header-subtitle">Enterprise Pricing Decision Engine & Market Analysis</div>
+                    <div class="header-subtitle">Enterprise-Grade Dashboard & Sourcing Advisory</div>
                 </div>
             </div>
             <div class="header-meta">
-                <div class="header-meta-item"><span>📅 Market Data:</span><strong>June 15, 2026</strong></div>
-                <div class="header-meta-item"><span>💱 Exchange Rate:</span><strong>1 USD = 7.20 CNY</strong></div>
-                <div class="header-meta-item"><span>⚠️ Market State:</span><strong>Destocking / Buyer's Market</strong></div>
+                <div class="header-meta-item">
+                    <span>📅 Last Updated:</span>
+                    <strong>June 16, 2026 (PM Update)</strong>
+                </div>
+                <div class="header-meta-item">
+                    <span>💱 Exchange Rate:</span>
+                    <strong>1 USD = 6.77 CNY</strong>
+                </div>
+                <div class="header-meta-item">
+                    <span>🛢️ Crude Oil:</span>
+                    <strong>$80.59/bbl (-5.05%)</strong>
+                </div>
             </div>
         </div>
     </div>
 
+    <!-- MAIN CONTAINER -->
     <div class="container">
-        <div class="nav-tabs">
+        <!-- NAVIGATION TABS -->
+        <div class="nav-tabs" id="navTabs">
             <button class="nav-tab active" onclick="switchSection('executive-summary', this)">📋 Executive Summary</button>
             <button class="nav-tab" onclick="switchSection('herbicides', this)">🌿 Herbicides</button>
             <button class="nav-tab" onclick="switchSection('insecticides', this)">🐛 Insecticides</button>
             <button class="nav-tab" onclick="switchSection('fungicides', this)">🍄 Fungicides</button>
-            <button class="nav-tab" onclick="switchSection('biostimulants', this)">🧬 Biostimulants & Bio</button>
-            <button class="nav-tab" onclick="switchSection('price-drivers', this)">🔥 Price Drivers & Macro</button>
-            <button class="nav-tab" onclick="switchSection('risk-matrix', this)">⚠️ Risk & Policy</button>
+            <button class="nav-tab" onclick="switchSection('biostimulants', this)">🧬 Biostimulants</button>
+            <button class="nav-tab" onclick="switchSection('price-drivers', this)">🔥 Price Drivers</button>
+            <button class="nav-tab" onclick="switchSection('risk-matrix', this)">⚠️ Risk Matrix</button>
             <button class="nav-tab" onclick="switchSection('sourcing', this)">💡 Sourcing Strategy</button>
             <button class="nav-tab" onclick="switchSection('equity', this)">📈 Equity Snapshot</button>
+            <button class="nav-tab" onclick="switchSection('policy', this)">🏛️ Registration & Policy</button>
         </div>
 
+        <!-- ===== SECTION 1: EXECUTIVE SUMMARY ===== -->
         <div id="executive-summary" class="section active">
             <div class="card">
-                <div class="card-header"><div class="card-title"><span class="card-icon">📊</span>Market Status & KPIs (Mid-June 2026)</div></div>
+                <div class="card-header">
+                    <div class="card-title"><span class="card-icon">📊</span>Market Status & KPIs</div>
+                </div>
 
-                <div class="alert alert-danger">
-                    <strong>Current Market Sentiment: WEAK / DESTOCKING PHASE</strong>
-                    Domestic terminal demand slumps. Buyers purchasing only for immediate needs. 16 major API prices dropped in early June as overcapacity and price wars intensify.
+                <div class="alert alert-success">
+                    <strong>Composite Sentiment: BULLISH MOMENTUM</strong>
+                    Xingfa +7.82% breakout, broad sector gains. Market absorbing macro shocks effectively.
                 </div>
 
                 <div class="kpi-grid">
                     <div class="kpi-card">
-                        <div class="kpi-icon">⚡</div>
-                        <div class="kpi-value">12,000</div>
-                        <div class="kpi-label">Sulfur (CNY/ton)</div>
-                        <div class="kpi-change trend-down"><strong>+160% (6 Months)</strong> 🔥 Crisis Alert</div>
+                        <div class="kpi-icon">💹</div>
+                        <div class="kpi-value">+10.16%</div>
+                        <div class="kpi-label">
+                            <div class="tooltip-container">
+                                Glyphosate YoY
+                                <span class="tooltip-text">Glyphosate is the market "bellwether" (indicator utama). Kenaikannya mencerminkan tren pemulihan/kenaikan harga di seluruh industri agrokimia.</span>
+                            </div>
+                        </div>
+                        <div class="kpi-change">Bellwether trending ⬆️</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon">📈</div>
+                        <div class="kpi-value">+41.67%</div>
+                        <div class="kpi-label">Chlorothalonil YoY</div>
+                        <div class="kpi-change">Strongest riser 🚀</div>
                     </div>
                     <div class="kpi-card">
                         <div class="kpi-icon">📉</div>
-                        <div class="kpi-value">16</div>
-                        <div class="kpi-label">Major APIs Dropping</div>
-                        <div class="kpi-change trend-down">Broad Market Decline ⬇️</div>
+                        <div class="kpi-value">-37%</div>
+                        <div class="kpi-label">Indoxacarb YoY</div>
+                        <div class="kpi-change">Biggest decline ⬇️</div>
                     </div>
                     <div class="kpi-card">
-                        <div class="kpi-icon">¥</div>
-                        <div class="kpi-value">3,015B</div>
-                        <div class="kpi-label">Top 119 Companies Sales</div>
-                        <div class="kpi-change">Industry Consolidation</div>
-                    </div>
-                    <div class="kpi-card">
-                        <div class="kpi-icon">🌾</div>
-                        <div class="kpi-value">+10.6%</div>
-                        <div class="kpi-label">Synthetic Bio Yield Gain</div>
-                        <div class="kpi-change trend-up">Bluepha Wheat Trial</div>
+                        <div class="kpi-icon">⚡</div>
+                        <div class="kpi-value">+160%</div>
+                        <div class="kpi-label">Sulfur Cost (YTD)</div>
+                        <div class="kpi-change">Top price driver 🔥</div>
                     </div>
                 </div>
             </div>
 
-            <div class="grid-2">
-                <div class="card">
-                    <div class="card-header"><div class="card-title"><span class="card-icon">🎯</span>Key Market Indicators</div></div>
-                    <div class="stat-block"><strong>📌 Top Price Driver:</strong> Hormuz Strait closure (June 11) pushing Sulfur to 12,000 CNY/ton.</div>
-                    <div class="stat-block"><strong>💼 Industry Scale:</strong> 119 companies >500M CNY revenue reported at Shandong Conference.</div>
-                    <div class="stat-block"><strong>📊 Broad Decline:</strong> Significant drops in Abamectin (-20K), Bispyribac-sodium (-10K), Emamectin (-10K).</div>
-                    <div class="stat-block"><strong>🚀 Growth Area:</strong> Transition from chemical to biological. Synthetic biology players (Bluepha) entering market.</div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span class="card-icon">🎯</span>Key Market Indicators</div>
+                </div>
+                
+                <div class="stat-block">
+                    <strong>📌 Top Price Driver:</strong> Sulfur cost surge (+160% YTD) due to Middle East geopolitics & Strait of Hormuz blockade impacting methanol.
                 </div>
 
-                <div class="card">
-                    <div class="card-header"><div class="card-title"><span class="card-icon">📋</span>Macro & Policy Environment</div></div>
-                    <table style="margin-bottom: 1.5rem;">
-                        <tbody>
-                            <tr><td>USD/CNY Exchange Rate</td><td><strong>7.20</strong></td><td><span class="badge badge-info">Depreciated</span></td></tr>
-                            <tr><td>Climate Impact</td><td><strong>El Niño</strong></td><td><span class="badge badge-warning">Affecting Demand</span></td></tr>
-                            <tr><td>Trade Tensions</td><td><strong>US-China Tariffs</strong></td><td><span class="badge badge-danger">Export Friction</span></td></tr>
-                        </tbody>
-                    </table>
-                    <div class="alert alert-success"><strong>Opportunity Window:</strong> Current destocking phase means actual transaction prices are often below factory quotes — strong buyer's market.</div>
-                    <div class="alert alert-warning"><strong>Policy Tightening:</strong> 587 pesticide registrations expiring June 9; 12 licenses revoked in Henan.</div>
+                <div class="stat-block">
+                    <strong>🛢️ Macro Context (June 16):</strong> Crude Oil dropped sharply to $80.59/bbl (-5.05%). If sustained, this may ease petrochemical input costs for Chinese manufacturers in Q3.
+                </div>
+
+                <div class="stat-block">
+                    <strong>📊 Biggest Decliners:</strong> Indoxacarb (-37%), Metolachlor (-25%), and Topramezone (collapsed from $200/kg → <$71/kg due to patent cliff).
+                </div>
+
+                <div class="stat-block">
+                    <strong>🚀 Growth Area:</strong> Biostimulants market valued at $231.57M-$249.58M. Synthetic biology players demonstrating significant yield gains.
                 </div>
             </div>
         </div>
 
+        <!-- ===== SECTION 2: HERBICIDES ===== -->
         <div id="herbicides" class="section">
             <div class="search-box">
-                <input type="text" class="search-input" id="herbicide-search" placeholder="Search herbicides by name..." onkeyup="filterTable('herbicide-table', 'herbicide-search')">
+                <input type="text" class="search-input" id="herbicide-search" placeholder="Search herbicide by name..." onkeyup="filterTable('herbicide-table', 'herbicide-search')">
+                <select class="filter-select" id="herbicide-filter" onchange="filterTrend('herbicide-table', this.value)">
+                    <option value="">All Trends</option>
+                    <option value="up">Trending Up ⬆️</option>
+                    <option value="down">Trending Down ⬇️</option>
+                    <option value="stable">Stable →</option>
+                </select>
             </div>
 
             <div class="card">
-                <div class="card-header"><div class="card-title"><span class="card-icon">🌿</span>Herbicide API Prices (June 15, 2026)</div></div>
+                <div class="card-header">
+                    <div class="card-title"><span class="card-icon">🌿</span>Herbicide Prices & Trends (22 Products)</div>
+                </div>
+
                 <div class="table-responsive">
                     <table id="herbicide-table">
                         <thead>
-                            <tr><th>Product</th><th>Purity</th><th>Price (CNY/ton)</th><th>Price (USD/ton)</th><th>MoM Change</th><th>Trend</th></tr>
+                            <tr>
+                                <th>#</th>
+                                <th>Product</th>
+                                <th>RMB/ton</th>
+                                <th>USD/ton</th>
+                                <th>YoY</th>
+                                <th>Trend</th>
+                            </tr>
                         </thead>
                         <tbody>
-                            <tr><td><strong>Glyphosate</strong></td><td>95%</td><td>~30,500</td><td>$4,236</td><td><span class="trend-neutral">Stable-Weak</span></td><td><span class="badge badge-warning">Bottoming</span></td></tr>
-                            <tr><td><strong>Nicosulfuron</strong></td><td>95%</td><td>160,000</td><td>$22,222</td><td><span class="trend-down">-5,000 CNY</span></td><td><span class="badge badge-danger">⬇️ Falling</span></td></tr>
-                            <tr><td><strong>Cyhalofop-butyl</strong></td><td>97%</td><td>105,000</td><td>$14,583</td><td><span class="trend-down">-1,000 CNY</span></td><td><span class="badge badge-danger">⬇️ Falling</span></td></tr>
-                            <tr><td><strong>Bispyribac-sodium</strong></td><td>96%</td><td>220,000</td><td>$30,555</td><td><span class="trend-down">-10,000 CNY</span></td><td><span class="badge badge-danger">⬇⬇️ Sharp Drop</span></td></tr>
-                            <tr><td><strong>Glufosinate-ammonium</strong></td><td>95%</td><td>~50,000</td><td>$6,944</td><td><span class="trend-down">Weak</span></td><td><span class="badge badge-danger">⬇️ Oversupplied</span></td></tr>
-                            <tr><td><strong>Metolachlor</strong></td><td>97%</td><td>~24,500</td><td>$3,402</td><td><span class="trend-down">Weak</span></td><td><span class="badge badge-danger">⬇️ Falling</span></td></tr>
-                            <tr><td><strong>Topramezone</strong></td><td>97%</td><td>&lt;480,000</td><td>&lt;$71,000</td><td><span class="trend-down">-65%+ est.</span></td><td><span class="badge badge-danger">⬇⬇️ Patent cliff</span></td></tr>
+                            <tr><td>1</td><td><strong>Glyphosate</strong></td><td>¥30,000–33,000</td><td>$4,431–4,874</td><td><span class="trend-up">+10.16%</span></td><td><span class="badge badge-success">⬆️ Rising</span></td></tr>
+                            <tr><td>2</td><td><strong>Glufosinate-ammonium</strong></td><td>¥50,000</td><td>$7,386</td><td><span class="trend-down">-10.08%</span></td><td><span class="badge badge-danger">⬇️ Falling</span></td></tr>
+                            <tr><td>3</td><td><strong>2,4-D</strong></td><td>¥17,200</td><td>$2,540</td><td><span class="trend-up">+10.69%</span></td><td><span class="badge badge-info">→ Flat</span></td></tr>
+                            <tr><td>4</td><td><strong>Clethodim</strong></td><td>¥80,000–85,000</td><td>$11,817–12,556</td><td>—</td><td><span class="badge badge-success">⬆️ Tight</span></td></tr>
+                            <tr><td>5</td><td><strong>Atrazine</strong></td><td>¥21,000</td><td>$3,098</td><td><span class="trend-down">-3.72%</span></td><td><span class="badge badge-warning">⬇️ Weak</span></td></tr>
+                            <tr><td>6</td><td><strong>Metolachlor</strong></td><td>¥24,500</td><td>$3,620</td><td><span class="trend-down">-23.29%</span></td><td><span class="badge badge-danger">⬇⬇️ Sharp decline</span></td></tr>
+                            <tr><td>7</td><td><strong>S-metolachlor</strong></td><td>¥24,500</td><td>$3,620</td><td><span class="trend-down">-25.24%</span></td><td><span class="badge badge-danger">⬇️ Weak</span></td></tr>
+                            <tr><td>8</td><td><strong>Diquat</strong></td><td>¥16,800</td><td>$2,481</td><td><span class="trend-up">+16.56%</span></td><td><span class="badge badge-success">⬆️ Reversal</span></td></tr>
+                            <tr><td>9</td><td><strong>Pendimethalin</strong></td><td>¥42,000</td><td>$6,204</td><td><span class="trend-neutral">-0.71%</span></td><td><span class="badge badge-info">→ Stable</span></td></tr>
+                            <tr><td>10</td><td><strong>Trifluralin</strong></td><td>¥29,000</td><td>$4,283</td><td><span class="trend-up">+15.69%</span></td><td><span class="badge badge-success">→ Up YoY</span></td></tr>
+                            <tr style="background-color: rgba(239, 68, 68, 0.05);">
+                                <td>22</td>
+                                <td><strong>Topramezone</strong></td>
+                                <td>&lt;480,000</td>
+                                <td>&lt;$71,000</td>
+                                <td><span class="trend-down">-65%+ est.</span></td>
+                                <td><span class="badge badge-danger">⬇⬇️ Patent cliff</span></td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -324,212 +519,57 @@
                 </div>
 
                 <div class="alert alert-danger">
-                    <strong>⚠️ Topramezone "Patent Cliff":</strong> Harga hancur dari $200/kg (2024) menjadi &lt;$71/kg. Erosi margin pasca-paten menjadi risiko nyata bagi AI generik lainnya di 2026.
+                    <strong>⚠️ Topramezone "Patent Cliff":</strong> Harga runtuh dari $200/kg (2024) menjadi &lt;$71/kg di 2026. Erosi margin pasca-paten menjadi risiko struktural nyata bagi molekul AI generik lainnya. Jangan kunci kontrak jangka panjang pada AI yang patennya segera habis.
                 </div>
 
                 <div class="stat-block">
-                    <strong>🎯 Glyphosate Bellwether:</strong> Trajectory ¥23,700 (Jan'25) → ¥30,000–33,000 (Jun'26). Tembus batas ¥30K dipicu oleh kenaikan PMIDA +20% (akibat blokade Hormuz &rarr; kelangkaan metanol).
+                    <strong>🎯 Glyphosate Bellwether:</strong> Validasi penembusan batas ¥30,000 akibat kenaikan PMIDA +20% (imbas blokade Selat Hormuz).
                 </div>
 
                 <div class="stat-block">
-                    <strong>📉 Metolachlor/S-metolachlor Weakest:</strong> -23–25% YoY indicates massive overcapacity; opportunity for strategic sourcing
+                    <strong>📉 Metolachlor & Glufosinate:</strong> Kombinasi overcapacity besar dan regulasi standar klorin baru terus menekan harga.
                 </div>
             </div>
         </div>
 
+        <!-- ===== SECTION 3: INSECTICIDES ===== -->
         <div id="insecticides" class="section">
             <div class="search-box">
-                <input type="text" class="search-input" id="insecticide-search" placeholder="Search insecticides by name..." onkeyup="filterTable('insecticide-table', 'insecticide-search')">
+                <input type="text" class="search-input" id="insecticide-search" placeholder="Search insecticide by name..." onkeyup="filterTable('insecticide-table', 'insecticide-search')">
+                <select class="filter-select" id="insecticide-filter" onchange="filterTrend('insecticide-table', this.value)">
+                    <option value="">All Trends</option>
+                    <option value="up">Trending Up ⬆️</option>
+                    <option value="down">Trending Down ⬇️</option>
+                    <option value="stable">Stable →</option>
+                </select>
             </div>
 
             <div class="card">
-                <div class="card-header"><div class="card-title"><span class="card-icon">🐛</span>Insecticide API Prices (June 15, 2026)</div></div>
+                <div class="card-header">
+                    <div class="card-title"><span class="card-icon">🐛</span>Insecticide Prices & Trends (24 Products)</div>
+                </div>
+
                 <div class="table-responsive">
                     <table id="insecticide-table">
                         <thead>
-                            <tr><th>Product</th><th>Purity</th><th>Price (CNY/ton)</th><th>Price (USD/ton)</th><th>MoM Change</th><th>Trend</th></tr>
+                            <tr>
+                                <th>#</th>
+                                <th>Product</th>
+                                <th>RMB/ton</th>
+                                <th>USD/ton</th>
+                                <th>YoY</th>
+                                <th>Trend</th>
+                            </tr>
                         </thead>
                         <tbody>
-                            <tr><td><strong>Abamectin</strong></td><td>95%</td><td>410,000</td><td>$56,944</td><td><span class="trend-down">-20,000 CNY</span></td><td><span class="badge badge-danger">⬇⬇️ Major Drop</span></td></tr>
-                            <tr><td><strong>Emamectin benzoate</strong></td><td>70%</td><td>580,000</td><td>$80,556</td><td><span class="trend-down">-10,000 CNY</span></td><td><span class="badge badge-danger">⬇⬇️ Major Drop</span></td></tr>
-                            <tr><td><strong>Chlorantraniliprole (CTPR)</strong></td><td>96%</td><td>230,000</td><td>$31,944</td><td><span class="trend-down">-5,000 CNY</span></td><td><span class="badge badge-warning">⬇️ Moderating</span></td></tr>
-                            <tr><td><strong>Lambda-cyhalothrin</strong></td><td>96%</td><td>110,000</td><td>$15,278</td><td><span class="trend-down">-2,000 CNY</span></td><td><span class="badge badge-danger">⬇️ Falling</span></td></tr>
-                            <tr><td><strong>Bifenthrin</strong></td><td>96%</td><td>128,000</td><td>$17,778</td><td><span class="trend-down">-2,000 CNY</span></td><td><span class="badge badge-danger">⬇️ Falling</span></td></tr>
-                            <tr><td><strong>Pymetrozine</strong></td><td>97%</td><td>106,000</td><td>$14,722</td><td><span class="trend-down">-2,000 CNY</span></td><td><span class="badge badge-danger">⬇️ Falling</span></td></tr>
-                            <tr><td><strong>Chlorpyrifos</strong></td><td>97%</td><td>40,000</td><td>$5,556</td><td><span class="trend-down">-1,000 CNY</span></td><td><span class="badge badge-warning">⬇️ Falling</span></td></tr>
-                            <tr><td><strong>Propargite</strong></td><td>90%</td><td>56,000</td><td>$7,778</td><td><span class="trend-down">-4,000 CNY</span></td><td><span class="badge badge-danger">⬇️ Falling</span></td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            
-            <div class="alert alert-info">
-                <strong>Policy Note:</strong> Pyridaben, thiacloprid, and others have been restricted/banned in specific rice areas effective mid-June 2026, altering local insecticide demand.
-            </div>
-        </div>
-
-        <div id="fungicides" class="section">
-            <div class="search-box">
-                <input type="text" class="search-input" id="fungicide-search" placeholder="Search fungicides by name..." onkeyup="filterTable('fungicide-table', 'fungicide-search')">
-            </div>
-
-            <div class="card">
-                <div class="card-header"><div class="card-title"><span class="card-icon">🍄</span>Fungicide API Prices (June 15, 2026)</div></div>
-                <div class="table-responsive">
-                    <table id="fungicide-table">
-                        <thead>
-                            <tr><th>Product</th><th>Purity</th><th>Price (CNY/ton)</th><th>Price (USD/ton)</th><th>MoM Change</th><th>Trend</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td><strong>Flusilazole</strong></td><td>95%</td><td>300,000</td><td>$41,667</td><td><span class="trend-down">-5,000 CNY</span></td><td><span class="badge badge-danger">⬇️ Falling</span></td></tr>
-                            <tr><td><strong>Epoxiconazole</strong></td><td>95%</td><td>245,000</td><td>$34,028</td><td><span class="trend-down">-5,000 CNY</span></td><td><span class="badge badge-danger">⬇️ Falling</span></td></tr>
-                            <tr><td><strong>Trifloxystrobin</strong></td><td>97%</td><td>185,000</td><td>$25,694</td><td><span class="trend-down">-5,000 CNY</span></td><td><span class="badge badge-danger">⬇️ Falling</span></td></tr>
-                            <tr><td><strong>Azoxystrobin</strong></td><td>98%</td><td>134,000</td><td>$18,611</td><td><span class="trend-down">-1,000 CNY</span></td><td><span class="badge badge-danger">⬇️ Falling</span></td></tr>
-                            <tr><td><strong>Prochloraz</strong></td><td>96%</td><td>49,000</td><td>$6,806</td><td><span class="trend-down">-2,000 CNY</span></td><td><span class="badge badge-danger">⬇️ Falling</span></td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <div id="biostimulants" class="section">
-            <div class="card">
-                <div class="card-header"><div class="card-title"><span class="card-icon">🧬</span>Synthetic Biology & Specialty Fertilizers (June 2026)</div></div>
-                
-                <div class="grid-2">
-                    <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.02) 100%); padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--success-color);">
-                        <div style="font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem;">🔬 Synthetic Biology Breakthrough</div>
-                        <div style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6;">
-                            <strong>Bluepha (蓝晶微生物)</strong> recently announced field trial results in Qihe, Shandong (June 9). Their synthetic biostimulant demonstrated a <strong>10.6% yield increase</strong> (108.4 jin/mu) on wheat. This validates the shift from traditional chemicals to advanced biologicals.
-                        </div>
-                    </div>
-
-                    <div style="background: linear-gradient(135deg, rgba(234, 179, 8, 0.1) 0%, rgba(234, 179, 8, 0.02) 100%); padding: 1.25rem; border-radius: 8px; border-left: 4px solid var(--warning-color);">
-                        <div style="font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem;">🔥 Specialty Fertilizer "Involution" (内卷)</div>
-                        <div style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6;">
-                            Discussed at the 2026 CIS Conference (May 12). Guangxi is now China's most hyper-competitive market: 40,000+ retail outlets and 2,000+ brands fighting for the citrus/sugarcane/eucalyptus market, severely compressing margins.
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-header"><div class="card-title"><span class="card-icon">📋</span>Market Categories (China)</div></div>
-                <div class="table-responsive">
-                    <table>
-                        <thead><tr><th>Category</th><th>Market Status (May-Jun 2026)</th></tr></thead>
-                        <tbody>
-                            <tr><td><strong>Microbial & Synthetic Bio</strong></td><td>Rapidly growing, high R&D focus (e.g., Bluepha, Lomon Bio).</td></tr>
-                            <tr><td><strong>Amino acid-based</strong></td><td>Widely used, highly commoditized and competitive.</td></tr>
-                            <tr><td><strong>Humic / Fulvic acid</strong></td><td>Large volumes, lower per-unit cost, margin pressure.</td></tr>
-                            <tr><td><strong>Seaweed extract</strong></td><td>Premium segment, growing import substitution trend.</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <div id="price-drivers" class="section">
-            <div class="card">
-                <div class="card-header"><div class="card-title"><span class="card-icon">🔥</span>Top Price Drivers & Macro Shocks</div></div>
-                
-                <div class="risk-item risk-critical">
-                    <div class="risk-header">
-                        <div class="risk-title">#1: The Sulfur Crisis (Hormuz Closure)</div>
-                        <span class="risk-severity">CRITICAL IMPACT</span>
-                    </div>
-                    <p style="font-size:0.95rem; margin-bottom:1rem; color:var(--text-secondary);">
-                        On June 11, 2026, the closure of the Strait of Hormuz disrupted global supply chains. Sulfur prices have spiked <strong>~160% in 6 months</strong>, approaching <strong>12,000 CNY/ton</strong> (~1,667 USD/ton). This drastically increases COGS for phosphatic fertilizers and sulfur-derived pesticides (like Glyphosate).
-                    </p>
-                </div>
-
-                <div class="risk-item risk-high">
-                    <div class="risk-header">
-                        <div class="risk-title">#2: Terminal Demand Slump & Destocking</div>
-                        <span class="risk-severity">BEARISH PRESSURE</span>
-                    </div>
-                    <p style="font-size:0.95rem; color:var(--text-secondary);">
-                        Domestic terminal demand has continued to slump into June. Buyers are strictly purchasing on an as-needed basis. Channel inventories are actively liquidating, leading to widespread price-cutting. Actual transaction prices are reliably <strong>below factory quoted prices</strong>.
-                    </p>
-                </div>
-
-                <div class="risk-item risk-medium">
-                    <div class="risk-header">
-                        <div class="risk-title">#3: Industry Scale & Overcapacity</div>
-                        <span class="risk-severity">STRUCTURAL</span>
-                    </div>
-                    <p style="font-size:0.95rem; color:var(--text-secondary);">
-                        Announced at the Tai'an conference (May 20, 2026): 119 companies reported >500M CNY revenue, with combined sales of <strong>3,015 Billion CNY</strong> (~419B USD). The top heavy market (Adama, Runfeng, Yangnong) continues to wage price wars in the generic segment to maintain volume.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div id="risk-matrix" class="section">
-            <div class="card">
-                <div class="card-header"><div class="card-title"><span class="card-icon">⚠️</span>Regulatory Updates & Risk Mitigation</div></div>
-                
-                <div class="grid-2">
-                    <div class="card" style="margin-bottom:0; border-color: var(--danger-color);">
-                        <h3 style="color:var(--danger-color); font-size:1.1rem; margin-bottom: 1rem;">Regulatory Actions (June 2026)</h3>
-                        <ul style="list-style-type: none; padding-left: 0;">
-                            <li style="margin-bottom: 0.75rem; font-size: 0.9rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                                🔴 <strong>587 Registrations Expiring:</strong> Impacting major firms like Binnong Tech and Hailir. Risk of temporary supply gaps if renewals face friction.
-                            </li>
-                            <li style="margin-bottom: 0.75rem; font-size: 0.9rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
-                                🔴 <strong>12 Licenses Revoked:</strong> Henan province revoked production licenses early June, tightening local supply-side capacity.
-                            </li>
-                            <li style="font-size: 0.9rem;">
-                                🟢 <strong>New ISO Approvals:</strong> Two new Chinese AIs approved (amfenamacril & triflupyroxazin), showing continued R&D strength.
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="card" style="margin-bottom:0; border-color: var(--accent-color);">
-                        <h3 style="color:var(--primary-color); font-size:1.1rem; margin-bottom: 1rem;">Sourcing Strategy (Buyer's Market)</h3>
-                        <div style="font-size: 0.95rem; line-height: 1.6; color: var(--text-secondary);">
-                            <p style="margin-bottom: 0.75rem;"><strong>1. Leverage the Lull:</strong> With 16 major APIs dropping and widespread destocking, buyers hold the leverage. Push for discounts below listed quotes.</p>
-                            <p style="margin-bottom: 0.75rem;"><strong>2. Monitor the Sulfur Gap:</strong> Non-integrated producers will face margin squeezes due to 12,000 CNY sulfur. Buy from backward-integrated suppliers who mine/control their own sulfur/phosphorus.</p>
-                            <p><strong>3. Hedge Logistics:</strong> Hormuz disruptions will spill over into ocean freight rates globally. Secure CIF pricing rather than FOB where possible.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="equity" class="section">
-            <div class="card">
-                <div class="card-header"><div class="card-title"><span class="card-icon">📈</span>Pesticide Equity Snapshot (Mid-June 2026)</div></div>
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr><th>Company</th><th>Ticker</th><th>Price (CNY)</th><th>Day Change</th><th>Sector</th><th>Status</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Jiangsu Yangnong</strong></td>
-                                <td>600486.SS</td>
-                                <td>¥56.67</td>
-                                <td><span class="trend-up">+1.27%</span></td>
-                                <td>Agrochemicals</td>
-                                <td><span class="badge badge-info">Stable</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Hubei Xingfa</strong></td>
-                                <td>600141.SS</td>
-                                <td>¥35.50</td>
-                                <td><span class="trend-up">+3.95%</span></td>
-                                <td>Agrochemicals</td>
-                                <td><span class="badge badge-success">Volume Spike</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>ADAMA Ltd.</strong></td>
-                                <td>000553.SZ</td>
-                                <td>¥6.08</td>
-                                <td><span class="trend-up">+0.50%</span></td>
-                                <td>Agrochemicals</td>
-                                <td><span class="badge badge-warning">Weak EPS</span></td>
-                            </tr>
+                            <tr><td>1</td><td><strong>Chlorantraniliprole (CTPR)</strong></td><td>¥188,000–245,000</td><td>$27,770–36,190</td><td><span class="trend-down">-4.59%</span></td><td><span class="badge badge-warning">→ Volatile</span></td></tr>
+                            <tr><td>2</td><td><strong>Abamectin</strong></td><td>¥425,000–430,000</td><td>$62,778–63,516</td><td><span class="trend-up">+10.11%</span></td><td><span class="badge badge-success">⬇️ MoM, ⬆️ YoY</span></td></tr>
+                            <tr><td>3</td><td><strong>Emamectin benzoate</strong></td><td>¥595,000–600,000</td><td>$87,888–88,627</td><td><span class="trend-up">+10.11%</span></td><td><span class="badge badge-info">⬇️ Falling</span></td></tr>
+                            <tr><td>4</td><td><strong>Indoxacarb</strong></td><td>¥460,000–500,000</td><td>$67,948–73,857</td><td><span class="trend-down">-37%</span></td><td><span class="badge badge-danger">⬇⬇️ Collapsed</span></td></tr>
+                            <tr><td>5</td><td><strong>Thiamethoxam</strong></td><td>¥50,000–56,000</td><td>$7,386–8,271</td><td><span class="trend-down">-9.28%</span></td><td><span class="badge badge-danger">⬇⬇️ Sharp decline</span></td></tr>
+                            <tr><td>6</td><td><strong>Cartap</strong></td><td>¥98,000</td><td>$14,476</td><td><span class="trend-up">+19.44%</span></td><td><span class="badge badge-success">⬆️ Rising</span></td></tr>
+                            <tr><td>7</td><td><strong>Chlorpyrifos</strong></td><td>¥39,500–40,500</td><td>$5,834–5,982</td><td>—</td><td><span class="badge badge-warning">⚠️ ICAMA restriction Aug'26</span></td></tr>
+                            <tr><td>8</td><td><strong>Nitenpyram</strong></td><td>¥118,000</td><td>$17,430</td><td><span class="trend-down">-5.60%</span></td><td><span class="badge badge-danger">⬇️ Falling</span></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -537,52 +577,389 @@
 
             <div class="card">
                 <div class="card-header">
-                    <div class="card-title"><span class="card-icon">📊</span>Equity Sentiment Analysis</div>
+                    <div class="card-title"><span class="card-icon">⚡</span>Key Insights - Insecticides</div>
                 </div>
-                
+
+                <div class="alert alert-info">
+                    <strong>🔄 CTPR Volatility Update:</strong> Lonjakan harga awal tahun (+50%) terbukti **sementara, bukan struktural**. Harga CTPR memuncak di $44/kg pasca-ledakan Youdao, namun telah kembali normal ke level $33/kg EXW. Pemulihan rantai pasok K-amine lebih cepat dari perkiraan.
+                </div>
+
                 <div class="stat-block">
-                    <strong>Key Finding #1:</strong> Hubei Xingfa volume spike (+1.3x average) on +3.95% gain = institutional repositioning signal. Possible hedging against CTPR supply tightness.
+                    <strong>📉 Indoxacarb Collapse:</strong> -37% YoY = penurunan harga terdalam. Bukti kelebihan kapasitas.
                 </div>
-                
-                <div class="stat-block">
-                    <strong>Key Finding #2:</strong> ADAMA remains weakest — negative EPS (-¥0.27), lowest 52W position. Monitor for turnaround signals.
-                </div>
-                
-                <div style="margin-top: 1rem; padding: 1rem; background: var(--light-bg); border-radius: 8px; font-size: 0.9rem; color: var(--text-secondary);">
-                    <strong>Market Context:</strong> Despite weak product pricing on the ground, some major equities like Xin'an are showing intraday strength (+3.76%), potentially signaling investor confidence that the sulfur shock will raise the price floor, benefiting integrated producers.
+
+                <div class="alert alert-danger">
+                    <strong>🎯 Action Required:</strong> Pre-position Chlorpyrifos stock before ICAMA export restriction (August 1, 2026).
                 </div>
             </div>
         </div>
-        
-        <!-- Legacy Sections hidden to preserve JS functionality without breaking layout, keeping one-file rule intact -->
+
+        <!-- ===== SECTION 4: FUNGICIDES ===== -->
+        <div id="fungicides" class="section">
+            <div class="search-box">
+                <input type="text" class="search-input" id="fungicide-search" placeholder="Search fungicide by name..." onkeyup="filterTable('fungicide-table', 'fungicide-search')">
+                <select class="filter-select" id="fungicide-filter" onchange="filterTrend('fungicide-table', this.value)">
+                    <option value="">All Trends</option>
+                    <option value="up">Trending Up ⬆️</option>
+                    <option value="down">Trending Down ⬇️</option>
+                    <option value="stable">Stable →</option>
+                </select>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span class="card-icon">🍄</span>Fungicide Prices & Trends (18 Products)</div>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="fungicide-table">
+                        <thead>
+                            <tr><th>#</th><th>Product</th><th>RMB/ton</th><th>USD/ton</th><th>YoY</th><th>Trend</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td><strong>Chlorothalonil</strong></td><td>Firm (rising)</td><td>—</td><td><span class="trend-up">+41.67%</span></td><td><span class="badge badge-success">⬆⬆️ Strongest riser</span></td></tr>
+                            <tr><td>2</td><td><strong>Mancozeb</strong></td><td>Firm (rising)</td><td>—</td><td><span class="trend-up">+11.45%</span></td><td><span class="badge badge-success">⬆️ Strong</span></td></tr>
+                            <tr><td>3</td><td><strong>Tebuconazole</strong></td><td>¥50,000</td><td>$7,386</td><td><span class="trend-up">+11.32%</span></td><td><span class="badge badge-success">⬆️ Rising</span></td></tr>
+                            <tr><td>4</td><td><strong>Carbendazim</strong></td><td>¥36,000</td><td>$5,317</td><td><span class="trend-up">+10.16%</span></td><td><span class="badge badge-success">⬆️ Rising</span></td></tr>
+                            <tr><td>5</td><td><strong>Azoxystrobin</strong></td><td>¥134,000</td><td>$19,793</td><td><span class="trend-down">-5.32%</span></td><td><span class="badge badge-danger">⬇️ Falling</span></td></tr>
+                            <tr><td>6</td><td><strong>Prothioconazole</strong></td><td>¥116,000</td><td>$17,134</td><td>—</td><td><span class="badge badge-danger">⬇️ New capacity pressure</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header"><div class="card-title"><span class="card-icon">🌟</span>Key Insights - Fungicides</div></div>
+                <div class="stat-block"><strong>🏆 Chlorothalonil Champion:</strong> +41.67% YoY = terkuat dari semua kategori pestisida akibat pasokan ketat.</div>
+                <div class="stat-block"><strong>🌍 Mancozeb:</strong> Solid diuntungkan kuatnya permintaan Amerika Selatan dan pasokan spot yang tipis.</div>
+            </div>
+        </div>
+
+        <!-- ===== SECTION 5: BIOSTIMULANTS ===== -->
+        <div id="biostimulants" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-title"><span class="card-icon">🧬</span>Biostimulant Market (May–Jun 2026)</div></div>
+                
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon">💰</div>
+                        <div class="kpi-value">$249M</div>
+                        <div class="kpi-label">Estimated Market Size</div>
+                        <div class="kpi-change">~10.3% CAGR (Seaweed)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon">🚀</div>
+                        <div class="kpi-value">20–40%</div>
+                        <div class="kpi-label">China Discount vs MNC</div>
+                        <div class="kpi-change">Competitive advantage</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon">⚠️</div>
+                        <div class="kpi-value">15–25%</div>
+                        <div class="kpi-label">Quality Variability</div>
+                        <div class="kpi-change">Strict QC required</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><div class="card-title"><span class="card-icon">🌍</span>Key Industry Breakthroughs</div></div>
+                <div class="grid-2">
+                    <div class="stat-block">
+                        <strong>🌿 Lomon Bio (BIMIE):</strong> World's first registered biological miticide (Apr 2026).
+                    </div>
+                    <div class="stat-block">
+                        <strong>🧄 Chengdu Newsun (Allicin):</strong> Garlic-based biofungicide scaling into SE Asia (Vietnam).
+                    </div>
+                    <div class="stat-block">
+                        <strong>🤝 Biotalys + Syngenta:</strong> AGROBODY bioinsecticide partnership validates novel bioactive protein platform.
+                    </div>
+                    <div class="stat-block">
+                        <strong>🇺🇸 Rovensa Next + Novonesis:</strong> TYPHOON + GALACTEK launch in North America.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header"><div class="card-title"><span class="card-icon">💸</span>Estimated FOB Prices (China)</div></div>
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>Category</th><th>USD/ton (FOB China)</th><th>Notes</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Humic acid-based</strong></td><td>$800–1,500</td><td>Concentration-dependent</td></tr>
+                            <tr><td><strong>Seaweed extract</strong></td><td>$1,200–3,000</td><td>Largest market segment (34.8% share)</td></tr>
+                            <tr><td><strong>Microbial biopesticide</strong></td><td>$5,000–20,000</td><td>Species & formulation dependent (Bt, Beauveria)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SECTION 6: PRICE DRIVERS ===== -->
+        <div id="price-drivers" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-title"><span class="card-icon">🔥</span>Top Price Drivers Ranked (Jun 2026)</div></div>
+
+                <div class="risk-item risk-critical">
+                    <div class="risk-header">
+                        <div class="risk-title">#1: Sulfur Cost Explosion (+160% YTD)</div>
+                        <span class="risk-severity">CRITICAL</span>
+                    </div>
+                    <div style="font-size: 0.95rem; color: var(--text-secondary);">
+                        Mencapai ¥8,500–10,000/ton. Dampak hilir sangat besar untuk Glyphosate dan fungisida berbasis sulfur. Dipicu ketegangan Timur Tengah.
+                    </div>
+                </div>
+
+                <div class="risk-item risk-high">
+                    <div class="risk-header">
+                        <div class="risk-title">#2: "Three Illegals" Crackdown & Compliance</div>
+                        <span class="risk-severity">HIGH</span>
+                    </div>
+                    <div style="font-size: 0.95rem; color: var(--text-secondary);">
+                        Kampanye lingkungan dan "Satu Produk Satu Sertifikat" memaksa produsen kecil non-kepatuhan keluar pasar. Mendorong konsolidasi dan basis biaya (cost floor) yang lebih tinggi.
+                    </div>
+                </div>
+
+                <div class="risk-item risk-medium">
+                    <div class="risk-header">
+                        <div class="risk-title">#3: Middle East / Strait of Hormuz Blockade</div>
+                        <span class="risk-severity">MEDIUM</span>
+                    </div>
+                    <div style="font-size: 0.95rem; color: var(--text-secondary);">
+                        Mengganggu jalur pelayaran, memicu krisis pasokan Metanol yang menyebabkan harga PMIDA melonjak +20%, menekan harga produksi Glyphosate.
+                    </div>
+                </div>
+
+                <div class="risk-item risk-medium">
+                    <div class="risk-header">
+                        <div class="risk-title">#4: RMB Appreciation Pressure</div>
+                        <span class="risk-severity">MEDIUM</span>
+                    </div>
+                    <div style="font-size: 0.95rem; color: var(--text-secondary);">
+                        Mata uang RMB menguat vs USD, membuat harga ekspor dalam mata uang USD menjadi lebih mahal dan daya saing ekspor China sedikit menurun.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SECTION 7: RISK MATRIX ===== -->
+        <div id="risk-matrix" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-title"><span class="card-icon">⚠️</span>Supply Chain Risk Matrix</div></div>
+
+                <div class="alert alert-danger"><strong>TIER 1 - CRITICAL (Action Immediately)</strong></div>
+
+                <div class="risk-item risk-critical">
+                    <div class="risk-header">
+                        <div class="risk-title">Chlorpyrifos ICAMA Export Restriction (Aug 2026)</div>
+                        <span class="risk-severity">Score: 9/10</span>
+                    </div>
+                    <div style="background: rgba(239, 68, 68, 0.05); padding: 1rem; border-radius: 6px; margin-top: 0.5rem;">
+                        <strong>🎯 Mitigation:</strong> Pre-position 6-month stock sebelum tenggat 1 Agustus. Konfirmasi ketersediaan dengan pemasok segera.
+                    </div>
+                </div>
+
+                <div class="risk-item risk-critical">
+                    <div class="risk-header">
+                        <div class="risk-title">Sustained High Sulfur Prices</div>
+                        <span class="risk-severity">Score: 9/10</span>
+                    </div>
+                    <div style="background: rgba(239, 68, 68, 0.05); padding: 1rem; border-radius: 6px; margin-top: 0.5rem;">
+                        <strong>🎯 Mitigation:</strong> Amankan kontrak jangka panjang (18-24 bulan) atau lindung nilai (hedge) melalui bursa komoditas.
+                    </div>
+                </div>
+
+                <div class="alert alert-warning" style="margin-top: 1.5rem;"><strong>TIER 2 - HIGH (Action Within 3 Months)</strong></div>
+
+                <div class="risk-item risk-high">
+                    <div class="risk-header">
+                        <div class="risk-title">Chlorothalonil Supply Crisis</div>
+                        <span class="risk-severity">Score: 8/10</span>
+                    </div>
+                    <div style="background: rgba(245, 158, 11, 0.05); padding: 1rem; border-radius: 6px; margin-top: 0.5rem;">
+                        <strong>🎯 Mitigation:</strong> Siapkan program substitusi produk menggunakan Mancozeb (biaya lebih rendah) atau Azoxystrobin.
+                    </div>
+                </div>
+
+                <div class="alert alert-info" style="margin-top: 1.5rem;"><strong>DOWNGRADED RISKS</strong></div>
+
+                <div class="risk-item risk-medium">
+                    <div class="risk-header">
+                        <div class="risk-title">CTPR Supply Disruption</div>
+                        <span class="risk-severity">Score: 5/10 ⬇️</span>
+                    </div>
+                    <div style="font-size: 0.9rem; color: var(--text-secondary);">
+                        Risiko diturunkan karena pasokan paska-ledakan telah kembali normal ke harga $33/kg. Cukup pertahankan safety stock 45-hari.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SECTION 8: SOURCING STRATEGY ===== -->
         <div id="sourcing" class="section">
             <div class="card">
-                <div class="card-header"><div class="card-title"><span class="card-icon">💡</span>Advanced Strategic Advisory</div></div>
-                <p style="color: var(--text-secondary);">See "Risk & Policy" tab for the latest June 2026 Sourcing Strategies derived from the current Buyer's Market dynamics.</p>
+                <div class="card-header"><div class="card-title"><span class="card-icon">💡</span>Strategic Advisory</div></div>
+                <div class="alert alert-info">
+                    <strong>Pro Tip:</strong> 5 Praktik Terbaik Pengadaan di Kuartal 3 2026
+                </div>
+                
+                <div class="stat-block">
+                    <strong>1. Manfaatkan "Off-Season Lull" (Jun-Agu):</strong> Permintaan domestik China turun 30-40% di musim panas. Ini menciptakan "Jendela Sourcing Strategis" dimana pabrik butuh pesanan ekspor. Manfaatkan untuk nego diskon.
+                </div>
+                <div class="stat-block">
+                    <strong>2. Kelola Biaya Bahan Baku Langsung:</strong> Fokus negosiasi di hulu (metanol, etilen, sulfur) daripada sekadar menawar harga produk jadi.
+                </div>
+                <div class="stat-block">
+                    <strong>3. Hindari AI Mendekati Habis Paten:</strong> Awas jebakan "Patent Cliff" seperti kasus Topramezone. Harga produk yang baru off-patent akan segera hancur.
+                </div>
+                <div class="stat-block">
+                    <strong>4. Perpanjang Lead Time:</strong> Beri bantalan ekstra 30 hari untuk mengantisipasi disrupsi rute pengiriman Timur Tengah.
+                </div>
+                <div class="stat-block">
+                    <strong>5. Kemitraan Pabrik Lokal (JV):</strong> Mulai evaluasi Toll Manufacturing di India atau Indonesia untuk memitigasi risiko volatilitas impor dari China.
+                </div>
             </div>
         </div>
+
+        <!-- ===== SECTION 9: EQUITY ANALYSIS ===== -->
+        <div id="equity" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span class="card-icon">📈</span>Equity Snapshot — June 16, 2026 (Live Trading PM)</div>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Company</th><th>Ticker</th><th>Price (¥)</th><th>Day Chg</th><th>Vol vs Avg</th><th>P/E</th><th>EPS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Hubei Xingfa</strong></td>
+                                <td>600141.SS</td>
+                                <td><strong>¥36.82</strong></td>
+                                <td><span class="trend-up">+7.82%</span> 🔥</td>
+                                <td><span class="badge badge-warning">2.30x</span></td>
+                                <td>29.22</td>
+                                <td>1.26</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nantong Jiangshan</strong></td>
+                                <td>600389.SS</td>
+                                <td><strong>¥23.71</strong></td>
+                                <td><span class="trend-up">+2.46%</span></td>
+                                <td><span class="badge badge-info">0.75x</span></td>
+                                <td>18.24</td>
+                                <td>1.30</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Jiangsu Yangnong</strong></td>
+                                <td>600486.SS</td>
+                                <td><strong>¥57.01</strong></td>
+                                <td><span class="trend-up">+1.88%</span></td>
+                                <td><span class="badge badge-success">1.15x</span></td>
+                                <td>18.27</td>
+                                <td>3.12</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ADAMA Ltd.</strong></td>
+                                <td>000553.SZ</td>
+                                <td><strong>¥6.05</strong></td>
+                                <td><span class="trend-neutral">0.00%</span></td>
+                                <td><span class="badge badge-info">0.45x</span></td>
+                                <td>N/A</td>
+                                <td><span class="trend-down">-0.27</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><div class="card-title"><span class="card-icon">📊</span>Equity Sentiment Analysis (PM Session)</div></div>
+                
+                <div class="stat-block">
+                    <strong>🔥 XINGFA BREAKOUT:</strong> Lonjakan tajam +7.82% pada volume 2.3x lipat rata-rata (74.7 Juta saham) menunjukkan aliran dana institusi besar. Katalis: Integrasi aset sulfur mereka menguntungkan saat biaya bahan baku melambung.
+                </div>
+
+                <div class="stat-block">
+                    <strong>📈 Broad Sector Strength:</strong> Walaupun harga minyak mentah global (Crude Oil) anjlok 5.05%, saham agrokimia tetap menguat signifikan, mengabaikan ketakutan perlambatan makro global.
+                </div>
+
+                <div class="stat-block">
+                    <strong>⚠️ ADAMA Lagging:</strong> Masih menjadi yang terlemah dengan volume sangat sepi (0.45x). Harap waspada jika ingin bermitra strategis.
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SECTION 10: REGISTRATION & POLICY ===== -->
+        <div id="policy" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-title"><span class="card-icon">🏛️</span>2026 Registration Milestones & Policy</div></div>
+                
+                <div class="alert alert-success">
+                    <strong>Industri Snapshot:</strong> >¥300 Miliar (~$41.67B) total penjualan industri agrokimia China (2025). Pada batch ke-5 (Juni 2026), 653 registrasi pestisida baru dikabulkan.
+                </div>
+
+                <div class="grid-2">
+                    <div class="risk-item risk-medium">
+                        <div class="risk-title" style="margin-bottom:0.5rem;">Mefentrifluconazole (Fungisida SDHI)</div>
+                        <div style="font-size: 0.9rem; color: var(--text-secondary);">
+                            Produsen Tiongkok pertama yang berhasil mendapatkan registrasi untuk molekul ini. Menciptakan kompetisi langsung dengan Revysol® milik BASF. Potensi memicu perang harga ke depannya.
+                        </div>
+                    </div>
+
+                    <div class="risk-item risk-medium">
+                        <div class="risk-title" style="margin-bottom:0.5rem;">Pydiflumetofen (Fungisida SDHI)</div>
+                        <div style="font-size: 0.9rem; color: var(--text-secondary);">
+                            Mirip dengan Mefentrifluconazole, pendaftaran produsen lokal pertama ini menjadi sinyal diversifikasi rantai pasok dan tantangan langsung bagi Adepidyn® milik Syngenta.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-header" style="margin-top: 1.5rem;"><div class="card-title">Structural Industry Trends</div></div>
+                <div class="stat-block">
+                    <strong>1. Kapasitas Tidak Akan Turun:</strong> Meskipun ada keluhan "involution" (persaingan tidak sehat internal), produsen besar China diproyeksikan **TIDAK** akan memangkas kapasitas pabrik secara signifikan di 2026.
+                </div>
+                <div class="stat-block">
+                    <strong>2. Laju ESG & Digitalisasi:</strong> Peluncuran Platform Manajemen Karbon Digital oleh Fuhua menjadi tanda transisi industri dari produksi "kotor" menuju pengadaan digital yang ramah lingkungan.
+                </div>
+            </div>
+        </div>
+
     </div>
 
+    <!-- FOOTER -->
     <div class="footer">
-        <div style="max-width: 1400px; margin: 0 auto;">
-            <div class="footer-text"><strong>China Agricultural Chemical Pricing Intelligence Dashboard</strong> — Enterprise Version</div>
-            <div class="footer-text">Data Update: June 15, 2026 | USD/CNY Rate: 7.20 | Analysis reflects 16 API drops & Sulfur Crisis</div>
+        <div class="header-content">
+            <div class="footer-text">
+                <strong>China Agricultural Chemical Pricing Intelligence Dashboard</strong> — Enterprise Version
+            </div>
+            <div class="footer-text">
+                Data Update: June 16, 2026 (PM Session) | Exchange Rate: 1 USD = 6.77 CNY | Crude Oil: $80.59/bbl
+            </div>
             <div class="footer-text" style="margin-top: 1rem; opacity: 0.8; font-size: 0.85rem;">
-                © 2026 Genesis Market Research | Sources: enongzi.com, 100ppi.com, East Money
+                © 2026 Genesis Market Research | Sources: CCPIA CAPI, ABG Reports, Yahoo Finance, Exchange-Rate API
             </div>
         </div>
     </div>
 
+    <!-- SCRIPTS -->
     <script>
         function switchSection(sectionId, tabElement) {
             const sections = document.querySelectorAll('.section');
             sections.forEach(section => section.classList.remove('active'));
+
             document.getElementById(sectionId).classList.add('active');
 
             const tabs = document.querySelectorAll('.nav-tab');
             tabs.forEach(tab => tab.classList.remove('active'));
             tabElement.classList.add('active');
 
+            // Scroll adjustment for sticky header
+            const headerHeight = document.querySelector('.header').offsetHeight;
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -596,7 +973,7 @@
                 const cells = rows[i].getElementsByTagName('td');
                 let found = false;
                 for (let j = 0; j < cells.length; j++) {
-                    if (cells[j].textContent.toUpperCase().indexOf(filter) > -1) {
+                    if (cells[j] && cells[j].textContent.toUpperCase().indexOf(filter) > -1) {
                         found = true;
                         break;
                     }
@@ -605,15 +982,29 @@
             }
         }
 
-        function adjustStickyTabs() {
-            const header = document.querySelector('.header');
-            if (header) {
-                document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
+        function filterTrend(tableId, trend) {
+            const table = document.getElementById(tableId);
+            const rows = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < rows.length; i++) {
+                const trendCell = rows[i].getElementsByTagName('td')[5];
+                if (!trendCell) continue;
+                
+                let display = true;
+                if (trend === 'up' && !trendCell.textContent.includes('⬆️')) display = false;
+                else if (trend === 'down' && !trendCell.textContent.includes('⬇️')) display = false;
+                else if (trend === 'stable' && !trendCell.textContent.includes('→')) display = false;
+
+                rows[i].style.display = display ? '' : 'none';
             }
         }
-
-        window.addEventListener('DOMContentLoaded', adjustStickyTabs);
-        window.addEventListener('resize', adjustStickyTabs);
+        
+        // Ensure sticky header height is calculated correctly for tabs
+        window.addEventListener('resize', () => {
+             const headerHeight = document.querySelector('.header').offsetHeight;
+             document.documentElement.style.setProperty('--header-height', `${headerHeight}px`);
+        });
+        window.dispatchEvent(new Event('resize'));
     </script>
 </body>
 </html>
